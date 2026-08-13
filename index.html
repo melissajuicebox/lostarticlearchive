@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Whole Life Has Been a $5 Motherf*cking Punk Show</title>
+<meta name="description" content="Sydanie and Alexisonfire's George Pettit interview each other. Hamilton, Ontario, December 6, 2019.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECECE6;
+    --paper-dim:#E2E2DA;
+    --ink:#141311;
+    --ink-soft:#4a4842;
+    --red:#E23B26;
+    --yellow:#F2C230;
+    --rule: rgba(20,19,17,0.16);
+    --max: 720px;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .fade-in{
+      animation: fadeUp .7s ease both;
+    }
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(10px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+  }
+
+  a{color:var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px;}
+  a:hover{color:var(--red);}
+
+  ::selection{ background:var(--yellow); color:var(--ink); }
+
+  :focus-visible{
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    position:relative;
+    padding: 3.2rem 1.5rem 2.4rem;
+    max-width: 920px;
+    margin: 0 auto;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    flex-wrap:wrap;
+    margin-bottom:1.6rem;
+  }
+  .kicker .dot{
+    width:7px; height:7px; background:var(--red); border-radius:50%;
+    display:inline-block;
+  }
+
+  h1.title{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    font-size: clamp(2.5rem, 8vw, 4.6rem);
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+    margin: 0 0 1.1rem;
+  }
+  h1.title .line{ display:block; }
+  h1.title .stamp{
+    color: var(--paper);
+    background: var(--red);
+    padding: 0 0.18em;
+    display:inline-block;
+    transform: rotate(-1.2deg);
+  }
+
+  .subtitle{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 0 1.8rem;
+  }
+
+  .credits{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color: var(--ink-soft);
+    display:flex;
+    flex-wrap:wrap;
+    gap: 0.4rem 1.4rem;
+  }
+  .credits strong{ color: var(--ink); font-weight:700; }
+
+  .context-note{
+    max-width: 920px;
+    margin: 1.6rem auto 0;
+    padding: 0 1.5rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- body ---------- */
+  main{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .exchange{
+    display:grid;
+    grid-template-columns: 3.4rem 1fr;
+    gap: 0 1.1rem;
+    margin-bottom: 1.9rem;
+  }
+
+  .badge{
+    width: 3.4rem;
+    height: 3.4rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family:'Anton', sans-serif;
+    font-size: 1.5rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+  }
+  .exchange.speaker-s .badge{ background: var(--red); }
+
+  .who{
+    grid-column: 2;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.35rem;
+  }
+  .exchange.speaker-s .who{ color: var(--red); }
+
+  .exchange p{
+    grid-column: 2;
+    margin: 0 0 0.9rem;
+  }
+  .exchange p:last-child{ margin-bottom:0; }
+
+  .aside{
+    grid-column: 1 / -1;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color: var(--ink-soft);
+    text-align:center;
+    margin: 1.6rem 0;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pull{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    font-size: clamp(1.7rem, 5.2vw, 2.5rem);
+    line-height: 1.05;
+    margin: 2.6rem -1.5rem;
+    padding: 1.6rem 1.5rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .pull mark{
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0 0.12em;
+  }
+  .pull cite{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-style:normal;
+    font-weight:700;
+    font-size: 0.9rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color: var(--red);
+    margin-top: 0.9rem;
+  }
+
+  .divider{
+    border:none;
+    border-top: 3px solid var(--ink);
+    margin: 3rem 0;
+  }
+
+  h2.section{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    font-size: 1.5rem;
+    margin: 0 0 1.5rem;
+  }
+
+  footer{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    border-top: 3px solid var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.4rem;
+  }
+
+  @media (max-width: 560px){
+    .exchange{ grid-template-columns: 2.6rem 1fr; gap:0 0.8rem; }
+    .badge{ width:2.6rem; height:2.6rem; font-size:1.15rem; }
+    .pull{ margin-left:-1rem; margin-right:-1rem; padding:1.3rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead fade-in">
+  <div class="kicker"><span class="dot"></span> Interview &middot; Transcript</div>
+  <h1 class="title">
+    <span class="line">My Whole Life Has</span>
+    <span class="line">Been a <span class="stamp">$5</span> Mother­f*cking</span>
+    <span class="line">Punk Show</span>
+  </h1>
+  <p class="subtitle">Sydanie and Alexisonfire&rsquo;s George Pettit interview each other.</p>
+  <div class="credits">
+    <span>Transcribed by <strong>Melissa Vincent</strong></span>
+    <span>Photos by <strong>Brianna Roye</strong></span>
+  </div>
+</header>
+
+<p class="context-note">The following conversation took place on December&nbsp;6,&nbsp;2019 at George Pettit&rsquo;s home in Hamilton,&nbsp;Ontario.</p>
+
+<main>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>I&rsquo;m curious about your story, because the punk, hardcore scene, without totally generalizing it, a lot of suburban white kids hanging out. So I&rsquo;m curious how someone of Jamaican-Trinidadian [heritage], living in urban Toronto, is experiencing that, and coming to that sort of music. What kind of music was going on at your house? What sort of music were you growing up around?</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>My family growing up was super&hellip; I would say pretty eclectic, and very, very heavily musically influenced. Where I grew up, my grandparents&rsquo; house kinda operated like an after hours. So I heard a very large mix, in terms of different types of music and stuff. Jamaica is known for having this wide variety of music in terms of genres and subgenres and I feel like that was reflected in terms of the music that was played in my house.</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>I&rsquo;m really jealous of that. The soundtrack in my household was Roy Orbison and John Denver. Figuring out music was stuff I had to do on my own. I still listen to Roy Orbison a little bit, but I don&rsquo;t really have that cultural history in regards to music.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>It&rsquo;s crazy cause I never really realized how much it would influence me as a kid. I feel like people of my generation, whether you&rsquo;re a super eclectic music fan or not, a lot of people were just plugged into MuchMusic 24/7, 365. You listened to a whole bunch of music and picked out what you liked from what you didn&rsquo;t like.</p>
+    <p>I was a troubled child because my two favourite songs in kindergarten were &ldquo;The Bad Touch&rdquo; [Bloodhound Gang] and &ldquo;The Thong Song.&rdquo; That was one of my first indicators that I have pretty eclectic taste in music.</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>I can completely relate. I feel like I&rsquo;ve always been drawn to edgier things that were a little taboo, like watching horror movies and stuff like that. There were two cassettes I had as a kid, <em>Dr. Feelgood</em> by M&ouml;tley Cr&uuml;e and my mom took it away because there was a song about a blow job or something like that, and when I got a 2 Live Crew cassette tape I had to hide it in the walls of my house.</p>
+    <p>I went through a period where it was all one thing and when I discovered punk music I threw everything out and had a leather jacket with studs on it, like &ldquo;I&rsquo;m the only punk in the village of Grimsby walking around.&rdquo;</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>I guess this is a good time for me to ask &ldquo;my first question.&rdquo;</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>Hit it.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>How do you feel like your relationship with punk music has changed throughout your life?</p>
+  </div>
+
+  <p><em>As a teenager, it was all encompassing, and it was extremely political. There was a band called Crass that I got into. I would have been self-identifying as an anarchist at a young age, and it made me think about things that I didn&rsquo;t have the mental wherewithal to really understand but, it made me think about how to change the world. I&rsquo;m more practical with my political beliefs now, but punk informed me about politics and led me to a more left-thinking lifestyle.</em></p>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>But how do you feel like a punk when you&rsquo;re living in a house with a wife, and a kid, and an adult man? This question is kinda blowing my mind. How are you liking school?</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>As challenging as it is, people think of life as these checkpoints and oftentimes people who are living on the margins don&rsquo;t experience life with those checkpoints. So just being able to make those decisions for myself and continue with it has been absolutely fulfilling.</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>I&rsquo;m absolutely sure. How do you find time to be creative? Or is that just always in the back of your head, writing and making music? I know from the standpoint of someone who has a full-time job, and a child and a wife, that sometimes it&rsquo;s hard for me to get in the headspace. I have to strike, whenever it&rsquo;s like &ldquo;Oh, I feel sort of creative right now.&rdquo;</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>It&rsquo;s crazy, lately it&rsquo;s been really, really difficult to find time to be creative, and then execute those creative ideas. I try to rationalize it like, &lsquo;I can only do so much,&rsquo; and I&rsquo;m in school right now, trying to gain more skills that allow me to be a better storyteller.</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>Especially the older you get, having a son prioritized things for me really intensely. Maybe for art in general, there&rsquo;s an element of looking into yourself, and the second you have an extension of yourself outside, you&rsquo;re looking into them.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>As much as I think I&rsquo;m different from my parents&rsquo; generation, I already have this idea of who I want my daughter to be and how I&rsquo;m gonna make her this person.</p>
+    <p>I have to just kind of let go, and let it flow. It&rsquo;s hard &mdash; I feel like being a millennial parent is cool because I&rsquo;m free from the bullshit and stuff that the older generation was tied to in terms of parenting. Confronting those things that you didn&rsquo;t know you still took on in terms of their baggage and bullshit, it&rsquo;s like &ldquo;oh, you gotta tackle this one.&rdquo;</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>I think it&rsquo;s good that you&rsquo;re putting a lot of thought into parenting. Because I think there are lots of people who are just showing up, dropping their kids off at school and they don&rsquo;t have those sorts of aspirations for their kids.</p>
+    <p>I&rsquo;m just happy that he&rsquo;s kind, he&rsquo;s not a bully, he&rsquo;s thoughtful, he&rsquo;s extremely thoughtful &mdash; those are the things that are really important to me right now.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>I think there&rsquo;s a lot of power in relinquishing that expectation and depending on those principle-based fundamentals. So to backtrack &mdash; in order for the actual cool shit in the underground to bubble to the surface, what does that look like now compared to how it might have been when Alexisonfire was first poppin&rsquo;?</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>I think that when Alexisonfire was first going on, there was this little crack that we could possibly squeeze through that would get us into the public. I don&rsquo;t know where that crack is now. I don&rsquo;t know how the best music that&rsquo;s going on right now in Canada is going to make it into the general zeitgeist &mdash; the lexicon, or whatever people are listening to now.</p>
+    <p>What tends to happen is something great comes along, and then there&rsquo;s a watered-down version of it, and that becomes the thing that makes it to the radio or whatever.</p>
+    <p>Hopefully that pendulum will swing and that will become the new norm. But they&rsquo;re not going down without a fight right now, because it&rsquo;s mostly garbage that is the most popular music.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>Child, do we know it? Even on the local level. Sorry &mdash; can I say that?</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>It&rsquo;s okay. Do you find it&rsquo;s hard to be diplomatic? You seem like someone who has a lot of opinions about music. I definitely have a lot of opinions about music.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>That is a hilarious question. I feel that inner turmoil all the time. Being a Canadian rapper &mdash; putting &ldquo;Canadian&rdquo; in front of my title as a rapper, it makes me feel like&hellip; I don&rsquo;t know. You&rsquo;re a parent, so you could probably relate to this. You&rsquo;re watching a bunch of kids play a sport, and for the general public it&rsquo;s all about having fun. But for your kid, it&rsquo;s like &ldquo;you better kick their fucking ass.&rdquo; That&rsquo;s how I feel about being a Canadian musician.</p>
+    <p>What the global market is saying, what is considered innovative and cool and pushing the envelope on a global scale &mdash; what do Canadians, and specifically Canadian rappers, have to offer? So I&rsquo;m always trying to push the bar a little higher.</p>
+    <p>My taste is super specific and I had to teach myself to not be a hater.</p>
+    <p>I feel like Toronto being known as the screwface capital is a very real thing. Across every genre, in every community, Toronto being the screwface capital is a real thing. So I have to separate my opinions about people&rsquo;s art from how I interact with them, because a lot of times really nice people make what I consider to be not-nice art.</p>
+    <p>And that is totally okay! <em>[laughs]</em></p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>I love the analogy of kids playing sports, because there&rsquo;s that sensation that the Canadian music industry is handing out a lot of participation awards, right?</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>Ohhh, you went there! <em>[laughs]</em></p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>That&rsquo;s exactly it! I&rsquo;m not completely free of being criticized &mdash; that&rsquo;s part of making art. It&rsquo;s peer review. You don&rsquo;t want to get malicious with people, but that doesn&rsquo;t mean that just because you made art, we should all sit around and celebrate it.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>And I think there&rsquo;s also this obsession with hip hop music in Canada &mdash; at least what&rsquo;s approved, or seen, or considered, in the Canadian media majority &mdash; to have a super politically-charged message. And I feel like there&rsquo;s no room for any other type of music to be acknowledged.</p>
+    <p>I&rsquo;ve battled throughout my short artistic career this identity crisis in terms of: what does being a conscious, or intellectual, urban creator look like? And I feel like the Canadian industry puts a lot of pressure on urban artists to be that in order to be validated.</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>Sometimes you want to appreciate something. Sometimes you just want it in your hips &mdash; it doesn&rsquo;t have to be a cerebral experience.</p>
+    <p>It&rsquo;s just something that I&rsquo;m really in awe of you having to navigate, because part of my privilege is that no one&rsquo;s expecting us to do anything, really. That pressure must be&hellip; I can&rsquo;t even imagine. You want to make good music, but then everyone&rsquo;s expecting a certain thing of you.</p>
+    <p>I know what I would do in that situation. I would fucking throw a hand grenade in the room.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>I can appreciate all the different ways that Canadian music has evolved and developed in different artists, but I feel like how I make music, and what my music sounds like, is very specific to my experience.</p>
+    <p>There&rsquo;s one thing to being like a Black kid listening to weird music and getting your shit rocked for being different. And that looks very different in New York, or Chicago, or Atlanta than it does in Toronto.</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>I don&rsquo;t even think culturally about the music that I make. I&rsquo;ve been Canadian through and through, and that&rsquo;s why I always thought of punk music as being this rejection of old ideas, and coming in and creating something new.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>I guess as time goes on you&rsquo;ll be able to see it more, but Alexisonfire is literally a staple in terms of what Canadian culture looks like, especially on a generational level. I feel like Alexisonfire was speaking to &mdash; nevermind punk culture, but literally down to the lyrics &mdash; a lot of experiences that felt specific to marginalized people.</p>
+    <p>What&rsquo;s different between Canadians and Americans is that you&rsquo;ll have third and fourth generation Americans who are Black, or Hispanic, carrying that generational history. Whereas in Canada, a lot of us don&rsquo;t. So Alexisonfire is literally part of a lot of us building that Canadian identity.</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>Thank you so much. I think that is a really spectacular compliment. We didn&rsquo;t identify with things that were culturally Canadian at that point. I didn&rsquo;t play hockey. I didn&rsquo;t give a shit about Tim Hortons. I don&rsquo;t even know what our culture is, right?</p>
+    <p>It is weird that we got to where we were, and we were allowed to do the things that we did. And if we opened up the gate for a couple of other things to bubble to the surface, then that&rsquo;s great.</p>
+  </div>
+
+  <div class="aside">Brianna Roye &mdash; I have a question: do either of you feel like the idea of do-it-yourself is kind of commercialized and fetishized?</div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>It&rsquo;s easy to say do-it-yourself when you&rsquo;re at a position where you&rsquo;ve had some commercial success. I wish I&rsquo;d been more hands-on with what was going on.</p>
+    <p>In the beginning, if I was on the road and we had a show to play every night, that was enough for me. My rent was paid, that&rsquo;s great. I wish I&rsquo;d been more involved with everything that was going on with the band. I don&rsquo;t think it&rsquo;s necessarily a bad thing. But DIY is like a fucking television station now, the DIY Network.</p>
+    <p>You can see elements of DIY punk hardcore even in the fledgling stages of Odd Future. We went to see A$AP Ferg and I was like, this is like a fucking hardcore show. This looks like punk music to me.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>Before we got here, I was talking about what it&rsquo;s like for me to navigate this DIY mom rapper thing. I feel like as much as it&rsquo;s a drag to talk about sometimes, literally everything, at least for me, comes down to the politics of my experience.</p>
+    <p>There&rsquo;s a lot of joy and camaraderie that comes in doing things yourself. I feel like there&rsquo;s more emphasis on &ldquo;yourself&rdquo; than the actual doing it. I don&rsquo;t have ABC but fuck it, I&rsquo;m gonna make it work, and something amazing is going to come out of it.</p>
+    <p>Whereas my experience has always been doing it myself out of desperation; doing it myself because nobody else is going to help me; doing it myself because if I don&rsquo;t, it&rsquo;s just not going to get done.</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>It&rsquo;s not necessarily some admirable quality. It&rsquo;s &ldquo;I&rsquo;m just doing it myself because that&rsquo;s the reality of the situation &mdash; if we don&rsquo;t, it&rsquo;s not going to get done.&rdquo;</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>Exactly. There&rsquo;s this added layer of exhaustion in terms of what my experience has been, and doing it myself has not brought me to other groups of do-it-yourselfers that allow us to do it together.</p>
+    <p>It&rsquo;s almost kind of ostracized me more. There are people who are doing &ldquo;DIY projects,&rdquo; but they all have some money they can pitch into their project. So it&rsquo;s a well-curated DIY project versus &ldquo;I have 50 bucks and a can of soda &mdash; what can we do with this?&rdquo;</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>Like a scrutinizing experience &mdash; &ldquo;who&rsquo;s the DIY-est.&rdquo;</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>Who could do DIY the coolest, without looking the brokest. So I feel like in that sense, for sure, DIY culture is fetishized.</p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>With punk and hardcore it was less about that &mdash; it was more like you wanted to look worse if anything.</p>
+    <p>I think that&rsquo;s what drew me to Fucked Up in some ways, because they didn&rsquo;t dress like gutter punks. They had cardigans, thrift store clothing. They weren&rsquo;t dressing outlandishly. I think they just accepted who they were.</p>
+    <p>There&rsquo;s both a bullshit detector within punk and hardcore, and authenticity is a very important part of it. There were these markers within punk music, like people holding themselves up to a band like Fugazi, who always had a $5 ticket and very stringent rules on how to maintain their punk ethos. I don&rsquo;t know &mdash; holding yourself up to their standards, at some point you&rsquo;re just fucking exhausted.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>That&rsquo;s how I feel! I feel like my whole life has been a $5 motherfucking punk show, okay. <em>[laughs]</em></p>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>That&rsquo;s a lyric.</p>
+  </div>
+
+  <div class="pull">
+    That is literally my whole <mark>life.</mark>
+    <cite>&mdash; Sydanie</cite>
+  </div>
+
+  <div class="exchange speaker-g">
+    <div class="badge">G</div>
+    <div class="who">George Pettit</div>
+    <p>I appreciate certain things about authenticity, but I listened to an interview a while back with this guy Walter Schreifels, who played in all these iconic punk bands. He was discussing the gentrification of the punk scene &mdash; how it went from being this edgy thing played by at-risk urban youth, dangerous and scary, and it was kind of exciting because of that.</p>
+    <p>Then it was hugely influenced by suburban kids who started making their own music. It&rsquo;s good, but there&rsquo;s a bit of the danger taken out of it. Now you get to enjoy the gentrified neighborhoods of punk music. But it&rsquo;s okay, because in some ways it makes it more accessible, people can enjoy it more.</p>
+    <p>Because I&rsquo;ve been to the punk shows that were dangerous, and they weren&rsquo;t the most inclusive places, especially for women, maybe it&rsquo;s not something we should all be idolizing. Maybe the authenticity isn&rsquo;t necessarily the best part.</p>
+    <p>When I first got into punk music, you&rsquo;d see a skinhead once in a while and think, &ldquo;Holy shit, what the fuck is that?&rdquo; And now, for a variety of reasons, that&rsquo;s obviously kind of bubbling back up. There are flyers for Soldiers of Odin and all these nasty, horrible, white supremacist organizations that think this is a safe space for them.</p>
+    <p>And in the meantime, the artistic community is struggling with exactly how do we address this?</p>
+    <p>When I was young, that was just something every person did: you went to a show and Anti-Racist Action was set up. You put the patch on your jacket &mdash; &ldquo;Anti-racist action, we hate Nazis.&rdquo; By the time I got to the scene, that was a generally understood thing. It was a very unsafe place for racists.</p>
+    <p>I don&rsquo;t know &mdash; maybe people need to be more vocal. I&rsquo;m not sure what the way of combating it is. In the early 2000s, late &lsquo;90s, there was a punk band called A Bunch of Fucking Goofs from Toronto, big monstrous guys with no qualms about straight violence, and as a result skinheads had a hard time in Toronto going to shows.</p>
+  </div>
+
+  <div class="exchange speaker-s">
+    <div class="badge">S</div>
+    <div class="who">Sydanie</div>
+    <p>I think there&rsquo;s a lot to be said, a lot that&rsquo;s affirmed when white people, or non-Black people, or non-traditionally-marginalized people say &ldquo;fuck you&rdquo; &mdash; and take the next step further to say, &ldquo;we will go out of our way to make sure you fuckers don&rsquo;t feel like this is the type of space where you can inflict violence.&rdquo;</p>
+    <p>That&rsquo;s what punk music is all about. I feel like if there&rsquo;s any place where you should expect your political views to be challenged, it should be a fucking punk show.</p>
+  </div>
+
+</main>
+
+<footer>
+  <span>&copy; Interview conducted December&nbsp;6, 2019 &middot; Hamilton, Ontario</span>
+  <span>Transcribed by Melissa Vincent &middot; Photos by Brianna Roye</span>
+</footer>
+
+</body>
+</html>
